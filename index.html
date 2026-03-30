@@ -28,151 +28,203 @@ tailwind.config = {
 }
 </script>
 <style>
-  *{box-sizing:border-box;margin:0;padding:0;}
-  body{font-family:'DM Sans',sans-serif;}
-  h1,h2,h3,h4{font-family:'Syne',sans-serif;}
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'DM Sans', sans-serif; }
+  h1,h2,h3,h4 { font-family: 'Syne', sans-serif; }
 
-  /* Page transitions */
-  .page{display:none;}
-  .page.active{display:block;}
+  /* ---- Page visibility ---- */
+  .page { display: none; }
+  .page.active { display: block; }
 
-  /* Landlord tab contents */
-  .ll-tab-content{display:none;}
-  .ll-tab-content.active{display:block;}
+  /* ---- Landlord tab contents ---- */
+  .ll-tab-content { display: none; }
+  .ll-tab-content.active { display: block; }
 
-  /* Modal */
-  .modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:200;align-items:center;justify-content:center;padding:1rem;}
-  .modal-overlay.open{display:flex;}
+  /* ---- Mobile menu ---- */
+  #mobile-menu {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s cubic-bezier(0.4,0,0.2,1), opacity 0.25s ease;
+    opacity: 0;
+  }
+  #mobile-menu.open {
+    max-height: 420px;
+    opacity: 1;
+  }
 
-  /* Toast */
-  .toast{position:fixed;bottom:2rem;right:1rem;transform:translateY(120px);opacity:0;transition:all .3s;z-index:999;}
-  .toast.show{transform:translateY(0);opacity:1;}
+  /* ---- Hamburger animation ---- */
+  .ham-line {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: #fff;
+    border-radius: 2px;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    transform-origin: center;
+  }
+  .ham-open .ham-line:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+  .ham-open .ham-line:nth-child(2) { opacity: 0; transform: scaleX(0); }
+  .ham-open .ham-line:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
 
-  /* Hero radial glow */
-  .hero-glow::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 100%,rgba(0,168,107,.18) 0%,transparent 70%);pointer-events:none;}
+  /* ---- Modal ---- */
+  .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.6); z-index: 200; align-items: center; justify-content: center; padding: 1rem; }
+  .modal-overlay.open { display: flex; }
 
-  /* Scrollbar thin */
-  .modal-scroll::-webkit-scrollbar{width:4px;}
-  .modal-scroll::-webkit-scrollbar-thumb{background:var(--tw-color-border,#D8E8E2);border-radius:4px;}
+  /* ---- Toast ---- */
+  .toast { position: fixed; bottom: 2rem; right: 1rem; transform: translateY(120px); opacity: 0; transition: all .3s; z-index: 999; }
+  .toast.show { transform: translateY(0); opacity: 1; }
 
-  /* Mobile nav overlay */
-  #mobile-menu{display:none;}
-  #mobile-menu.open{display:block;}
+  /* ---- Hero glow ---- */
+  .hero-glow::before { content:''; position: absolute; inset: 0; background: radial-gradient(ellipse 80% 60% at 50% 100%, rgba(0,168,107,.18) 0%, transparent 70%); pointer-events: none; }
 
-  /* card hover */
-  .listing-card{transition:transform .2s,box-shadow .2s,border-color .2s;}
-  .listing-card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,0,0,.1);}
+  /* ---- Scrollbar ---- */
+  .modal-scroll::-webkit-scrollbar { width: 4px; }
+  .modal-scroll::-webkit-scrollbar-thumb { background: #D8E8E2; border-radius: 4px; }
 
-  /* step card hover */
-  .step-card{transition:transform .2s,box-shadow .2s;}
-  .step-card:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(0,0,0,.07);}
+  /* ---- Cards ---- */
+  .listing-card { transition: transform .2s, box-shadow .2s, border-color .2s; }
+  .listing-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,.1); }
+  .step-card { transition: transform .2s, box-shadow .2s; }
+  .step-card:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(0,0,0,.07); }
 
-  /* Chip */
-  .chip{transition:all .15s;}
+  /* ---- Prop thumb placeholder ---- */
+  .prop-thumb { background: linear-gradient(135deg,#1a3d30 0%,#2e6b52 50%,#1a3d30 100%); }
 
-  /* Placeholder gradient */
-  .prop-thumb{background:linear-gradient(135deg,#1a3d30 0%,#2e6b52 50%,#1a3d30 100%);}
+  /* ---- Forms ---- */
+  input:focus, select:focus, textarea:focus { outline: none; border-color: #00A86B; box-shadow: 0 0 0 3px rgba(0,168,107,.12); }
 
-  /* Form focus ring */
-  input:focus,select:focus,textarea:focus{outline:none;border-color:#00A86B;box-shadow:0 0 0 3px rgba(0,168,107,.12);}
+  /* ---- Upload zone ---- */
+  .upload-zone { border: 2px dashed #D8E8E2; transition: all .2s; }
+  .upload-zone:hover { border-color: #00A86B; background: #e6f7f1; }
 
-  /* Upload zone */
-  .upload-zone{border:2px dashed #D8E8E2;transition:all .2s;}
-  .upload-zone:hover{border-color:#00A86B;background:#e6f7f1;}
+  /* ---- Row hover ---- */
+  .listing-row { transition: background .15s; }
+  .listing-row:hover { background: #F4F7F5; }
 
-  /* Row hover */
-  .listing-row{transition:background .15s;}
-  .listing-row:hover{background:#F4F7F5;}
+  /* ---- Active states ---- */
+  .filter-chip.active-chip { background: #00A86B; border-color: #00A86B; color: #fff; }
+  .ll-nav-btn.active-nav { background: #00A86B; color: #fff; }
+  .nav-tab.active-nav-tab { background: #00A86B; color: #fff; }
 
-  @media(max-width:639px){
-    .hide-mobile{display:none!important;}
+  /* ---- Chip hover ---- */
+  .chip { transition: all .15s; }
+
+  /* ---- Responsive helpers ---- */
+  @media (max-width: 479px) {
+    .hero-title { font-size: clamp(1.75rem, 7vw, 2.5rem); line-height: 1.15; }
+    .stat-num   { font-size: clamp(1.6rem, 6vw, 2.4rem); }
+    .modal-content-inner { padding: 1rem; }
   }
 </style>
 </head>
 <body class="bg-soft text-text min-h-screen font-dm">
 
-<!-- ============================================================ NAV -->
-<nav class="bg-dark sticky top-0 z-50 h-16 flex items-center justify-between px-4 md:px-8 shadow-lg">
-  <!-- Logo -->
-  <div class="font-syne font-extrabold text-xl md:text-2xl text-white tracking-tight">
-    Naija<span class="text-green">Homes</span>
+<!-- =========================================================== NAV -->
+<nav class="bg-dark sticky top-0 z-50 shadow-lg">
+  <div class="h-16 flex items-center justify-between px-4 md:px-8">
+
+    <!-- Logo -->
+    <button class="font-syne font-extrabold text-xl md:text-2xl text-white tracking-tight shrink-0" onclick="showPage('landing')">
+      Naija<span class="text-green">Homes</span>
+    </button>
+
+    <!-- Desktop Tabs -->
+    <div class="hidden md:flex gap-1 bg-white/10 rounded-xl p-1">
+      <button class="nav-tab px-4 py-1.5 rounded-lg text-sm font-medium text-white/70 hover:text-white transition-all" onclick="showPage('landing',this)">Home</button>
+      <button class="nav-tab px-4 py-1.5 rounded-lg text-sm font-medium text-white/70 hover:text-white transition-all" onclick="showPage('client',this)">Find House</button>
+      <button class="nav-tab px-4 py-1.5 rounded-lg text-sm font-medium text-white/70 hover:text-white transition-all" onclick="showPage('landlord',this)">Landlord</button>
+    </div>
+
+    <!-- Desktop CTAs -->
+    <div class="hidden md:flex gap-3 items-center shrink-0">
+      <button class="border border-white/20 text-white px-4 py-2 rounded-lg text-sm hover:border-green hover:text-green transition-all" onclick="showPage('client')">Browse Listings</button>
+      <button class="bg-green text-white px-5 py-2 rounded-lg text-sm font-semibold hover:bg-green-dark transition-all" onclick="showPage('landlord')">List Property</button>
+    </div>
+
+    <!-- Mobile: CTA + Hamburger -->
+    <div class="flex md:hidden items-center gap-2">
+      <button class="bg-green text-white px-3 py-1.5 rounded-lg text-xs font-semibold hover:bg-green-dark transition-all" onclick="showPage('landlord')">List Free</button>
+      <button id="hamburger" onclick="toggleMenu()" aria-label="Toggle menu"
+        class="flex flex-col justify-center items-center gap-[5px] w-9 h-9 rounded-lg border border-white/20 hover:border-green transition-all">
+        <span class="ham-line"></span>
+        <span class="ham-line"></span>
+        <span class="ham-line"></span>
+      </button>
+    </div>
   </div>
 
-  <!-- Desktop Tabs -->
-  <div class="hidden sm:flex gap-1 bg-white/10 rounded-xl p-1">
-    <button class="nav-tab px-4 py-1.5 rounded-lg text-sm font-medium text-white/60 hover:text-white transition-all" data-page="landing" onclick="showPage('landing',this)">Home</button>
-    <button class="nav-tab px-4 py-1.5 rounded-lg text-sm font-medium text-white/60 hover:text-white transition-all" data-page="client" onclick="showPage('client',this)">Find House</button>
-    <button class="nav-tab px-4 py-1.5 rounded-lg text-sm font-medium text-white/60 hover:text-white transition-all" data-page="landlord" onclick="showPage('landlord',this)">Landlord</button>
+  <!-- Mobile Dropdown -->
+  <div id="mobile-menu" class="md:hidden bg-dark border-t border-white/[0.08]">
+    <div class="px-4 py-3 flex flex-col gap-1">
+      <button onclick="showPage('landing'); closeMenu()"
+        class="flex items-center gap-3 px-4 py-3 rounded-xl text-white/70 hover:bg-white/8 hover:text-white text-sm font-medium transition-all text-left">
+        <span class="text-base">🏠</span> Home
+      </button>
+      <button onclick="showPage('client'); closeMenu()"
+        class="flex items-center gap-3 px-4 py-3 rounded-xl text-white/70 hover:bg-white/8 hover:text-white text-sm font-medium transition-all text-left">
+        <span class="text-base">🔍</span> Find a House
+      </button>
+      <button onclick="showPage('landlord'); closeMenu()"
+        class="flex items-center gap-3 px-4 py-3 rounded-xl text-white/70 hover:bg-white/8 hover:text-white text-sm font-medium transition-all text-left">
+        <span class="text-base">📋</span> Landlord Dashboard
+      </button>
+      <div class="h-px bg-white/[0.08] my-1"></div>
+      <button onclick="showPage('landlord'); closeMenu()"
+        class="w-full bg-green text-white text-sm font-semibold py-3 rounded-xl hover:bg-green-dark transition-all">
+        🏠 List Your Property Free
+      </button>
+    </div>
   </div>
-
-  <!-- Desktop Actions -->
-  <div class="hidden sm:flex gap-3 items-center">
-    <button class="border border-white/20 text-white px-4 py-2 rounded-lg text-sm hover:border-green hover:text-green transition-all" onclick="showPage('client')">Browse Listings</button>
-    <button class="bg-green text-white px-5 py-2 rounded-lg text-sm font-semibold hover:bg-green-dark transition-all" onclick="showPage('landlord')">List Property</button>
-  </div>
-
-  <!-- Mobile Menu Toggle -->
-  <button class="sm:hidden text-white p-2 rounded-lg border border-white/20" onclick="document.getElementById('mobile-menu').classList.toggle('open')">
-    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
-  </button>
 </nav>
 
-<!-- Mobile Dropdown Menu -->
-<div id="mobile-menu" class="bg-dark border-t border-white/10 sm:hidden px-4 py-3 flex flex-col gap-2 z-40 relative">
-  <button class="text-white/70 hover:text-white text-sm py-2 text-left" onclick="showPage('landing');document.getElementById('mobile-menu').classList.remove('open')">🏠 Home</button>
-  <button class="text-white/70 hover:text-white text-sm py-2 text-left" onclick="showPage('client');document.getElementById('mobile-menu').classList.remove('open')">🔍 Find House</button>
-  <button class="text-white/70 hover:text-white text-sm py-2 text-left" onclick="showPage('landlord');document.getElementById('mobile-menu').classList.remove('open')">📋 Landlord Dashboard</button>
-  <button class="bg-green text-white text-sm font-semibold py-2 rounded-lg mt-1" onclick="showPage('landlord');document.getElementById('mobile-menu').classList.remove('open')">List Your Property Free</button>
-</div>
-
-<!-- ================================================================ LANDING PAGE -->
+<!-- =========================================================== LANDING PAGE -->
 <div id="page-landing" class="page active">
 
   <!-- HERO -->
-  <section class="bg-dark relative overflow-hidden py-20 px-4 text-center hero-glow">
+  <section class="bg-dark relative overflow-hidden py-16 sm:py-20 px-4 text-center hero-glow">
     <div class="relative z-10 max-w-3xl mx-auto">
       <div class="inline-flex items-center gap-2 bg-green/15 border border-green/30 text-green px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest mb-6">
         🏠 No Agents. No Inflated Prices. Direct Connect.
       </div>
-      <h1 class="font-syne font-extrabold text-white leading-[1.1] tracking-tight text-4xl sm:text-5xl lg:text-6xl mb-5">
+      <h1 class="hero-title font-syne font-extrabold text-white leading-[1.1] tracking-tight text-4xl sm:text-5xl lg:text-6xl mb-5">
         Find Your Home in<br/><em class="text-green not-italic">Lagos &amp; Ogun State</em><br/>Directly from Landlords
       </h1>
-      <p class="text-[#8ab0a4] text-base sm:text-lg max-w-xl mx-auto leading-relaxed mb-8">
+      <p class="text-[#8ab0a4] text-sm sm:text-base max-w-xl mx-auto leading-relaxed mb-8">
         Agents inflate rent by up to 60%. NaijaHomes eliminates the middleman — connect directly with verified landlords and pay only what the house is truly worth.
       </p>
-      <div class="flex flex-col sm:flex-row gap-3 justify-center">
-        <button onclick="showPage('client')" class="font-syne font-bold bg-green text-white px-8 py-4 rounded-xl text-base hover:bg-green-dark transition-all hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(0,168,107,0.3)]">🔍 Search Properties</button>
-        <button onclick="showPage('landlord')" class="font-syne font-bold bg-transparent text-white border border-white/25 px-8 py-4 rounded-xl text-base hover:border-white transition-all">📋 List Your Property Free</button>
+      <div class="flex flex-col xs:flex-row gap-3 justify-center">
+        <button onclick="showPage('client')" class="font-syne font-bold bg-green text-white px-7 py-4 rounded-xl text-sm sm:text-base hover:bg-green-dark transition-all hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(0,168,107,0.3)]">🔍 Search Properties</button>
+        <button onclick="showPage('landlord')" class="font-syne font-bold bg-transparent text-white border border-white/25 px-7 py-4 rounded-xl text-sm sm:text-base hover:border-white transition-all">📋 List Your Property Free</button>
       </div>
     </div>
   </section>
 
   <!-- STATS BAR -->
   <div class="bg-dark border-t border-white/[0.08]">
-    <div class="flex flex-wrap justify-center gap-8 sm:gap-16 py-8 px-4">
-      <div class="text-center">
-        <div class="font-syne font-extrabold text-white text-3xl sm:text-4xl">1,<span class="text-green">200</span>+</div>
+    <div class="max-w-4xl mx-auto grid grid-cols-2 sm:grid-cols-4 gap-0">
+      <div class="text-center py-7 px-4 border-b sm:border-b-0 border-white/[0.06] sm:border-r border-white/[0.06]">
+        <div class="stat-num font-syne font-extrabold text-white text-3xl">1,<span class="text-green">200</span>+</div>
         <div class="text-[#8ab0a4] text-xs mt-1">Verified Listings</div>
       </div>
-      <div class="text-center">
-        <div class="font-syne font-extrabold text-white text-3xl sm:text-4xl"><span class="text-green">0</span></div>
+      <div class="text-center py-7 px-4 border-b sm:border-b-0 border-white/[0.06] sm:border-r border-white/[0.06]">
+        <div class="stat-num font-syne font-extrabold text-white text-3xl"><span class="text-green">0</span></div>
         <div class="text-[#8ab0a4] text-xs mt-1">Agent Fees</div>
       </div>
-      <div class="text-center">
-        <div class="font-syne font-extrabold text-white text-3xl sm:text-4xl"><span class="text-green">40</span>%</div>
-        <div class="text-[#8ab0a4] text-xs mt-1">Average Savings vs Agent</div>
+      <div class="text-center py-7 px-4 sm:border-r border-white/[0.06]">
+        <div class="stat-num font-syne font-extrabold text-white text-3xl"><span class="text-green">40</span>%</div>
+        <div class="text-[#8ab0a4] text-xs mt-1">Average Savings</div>
       </div>
-      <div class="text-center">
-        <div class="font-syne font-extrabold text-white text-3xl sm:text-4xl">8,<span class="text-green">500</span>+</div>
+      <div class="text-center py-7 px-4">
+        <div class="stat-num font-syne font-extrabold text-white text-3xl">8,<span class="text-green">500</span>+</div>
         <div class="text-[#8ab0a4] text-xs mt-1">Happy Tenants</div>
       </div>
     </div>
   </div>
 
   <!-- HOW IT WORKS -->
-  <div class="py-16 sm:py-20 px-4 max-w-6xl mx-auto">
-    <div class="text-center mb-12">
-      <h2 class="font-syne font-extrabold text-3xl sm:text-4xl tracking-tight mb-2">How NaijaHomes Works</h2>
+  <div class="py-14 sm:py-20 px-4 max-w-6xl mx-auto">
+    <div class="text-center mb-10 sm:mb-14">
+      <h2 class="font-syne font-extrabold text-2xl sm:text-4xl tracking-tight mb-2">How NaijaHomes Works</h2>
       <p class="text-muted text-sm sm:text-base">Simple, transparent, and completely agent-free.</p>
     </div>
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
@@ -182,25 +234,25 @@ tailwind.config = {
           <span class="bg-green-light text-green px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide">For Tenants</span>
         </div>
         <div class="flex flex-col gap-4">
-          <div class="step-card bg-white rounded-2xl p-6 border border-border">
+          <div class="step-card bg-white rounded-2xl p-5 sm:p-6 border border-border">
             <div class="w-10 h-10 bg-green-light rounded-xl flex items-center justify-center font-syne font-extrabold text-green text-lg mb-3">1</div>
             <div class="text-2xl mb-2">🔍</div>
             <h3 class="font-syne font-bold text-base mb-1">Search &amp; Filter</h3>
             <p class="text-sm text-muted leading-relaxed">Search by area, budget, property type, and number of rooms in Lagos and Ogun State.</p>
           </div>
-          <div class="step-card bg-white rounded-2xl p-6 border border-border">
+          <div class="step-card bg-white rounded-2xl p-5 sm:p-6 border border-border">
             <div class="w-10 h-10 bg-green-light rounded-xl flex items-center justify-center font-syne font-extrabold text-green text-lg mb-3">2</div>
             <div class="text-2xl mb-2">🏠</div>
             <h3 class="font-syne font-bold text-base mb-1">View Listings</h3>
             <p class="text-sm text-muted leading-relaxed">Browse real photos, videos, and all details posted directly by the landlord — no fluff.</p>
           </div>
-          <div class="step-card bg-white rounded-2xl p-6 border border-border">
+          <div class="step-card bg-white rounded-2xl p-5 sm:p-6 border border-border">
             <div class="w-10 h-10 bg-green-light rounded-xl flex items-center justify-center font-syne font-extrabold text-green text-lg mb-3">3</div>
             <div class="text-2xl mb-2">📞</div>
             <h3 class="font-syne font-bold text-base mb-1">Contact Landlord Directly</h3>
             <p class="text-sm text-muted leading-relaxed">Call or WhatsApp the verified landlord. No agent involved. Agree terms face to face.</p>
           </div>
-          <div class="step-card bg-white rounded-2xl p-6 border border-border">
+          <div class="step-card bg-white rounded-2xl p-5 sm:p-6 border border-border">
             <div class="w-10 h-10 bg-green-light rounded-xl flex items-center justify-center font-syne font-extrabold text-green text-lg mb-3">4</div>
             <div class="text-2xl mb-2">🔑</div>
             <h3 class="font-syne font-bold text-base mb-1">Move In</h3>
@@ -211,28 +263,28 @@ tailwind.config = {
       <!-- For Landlords -->
       <div>
         <div class="mb-5">
-          <span class="bg-amber-light text-amber-dark px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide" style="color:#c77c00">For Landlords</span>
+          <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide bg-amber-50 text-amber-700">For Landlords</span>
         </div>
         <div class="flex flex-col gap-4">
-          <div class="step-card bg-white rounded-2xl p-6 border border-border">
+          <div class="step-card bg-white rounded-2xl p-5 sm:p-6 border border-border">
             <div class="w-10 h-10 bg-green-light rounded-xl flex items-center justify-center font-syne font-extrabold text-green text-lg mb-3">1</div>
             <div class="text-2xl mb-2">📝</div>
             <h3 class="font-syne font-bold text-base mb-1">Create Free Account</h3>
             <p class="text-sm text-muted leading-relaxed">Register as a verified landlord. We confirm your NIN or property document for trust.</p>
           </div>
-          <div class="step-card bg-white rounded-2xl p-6 border border-border">
+          <div class="step-card bg-white rounded-2xl p-5 sm:p-6 border border-border">
             <div class="w-10 h-10 bg-green-light rounded-xl flex items-center justify-center font-syne font-extrabold text-green text-lg mb-3">2</div>
             <div class="text-2xl mb-2">📸</div>
             <h3 class="font-syne font-bold text-base mb-1">Upload Your Property</h3>
             <p class="text-sm text-muted leading-relaxed">Add photos, videos, price, location, terms — everything tenants need to decide fast.</p>
           </div>
-          <div class="step-card bg-white rounded-2xl p-6 border border-border">
+          <div class="step-card bg-white rounded-2xl p-5 sm:p-6 border border-border">
             <div class="w-10 h-10 bg-green-light rounded-xl flex items-center justify-center font-syne font-extrabold text-green text-lg mb-3">3</div>
             <div class="text-2xl mb-2">👥</div>
             <h3 class="font-syne font-bold text-base mb-1">Receive Direct Enquiries</h3>
             <p class="text-sm text-muted leading-relaxed">Tenants contact you directly via phone or WhatsApp. No middleman cutting your profit.</p>
           </div>
-          <div class="step-card bg-white rounded-2xl p-6 border border-border">
+          <div class="step-card bg-white rounded-2xl p-5 sm:p-6 border border-border">
             <div class="w-10 h-10 bg-green-light rounded-xl flex items-center justify-center font-syne font-extrabold text-green text-lg mb-3">4</div>
             <div class="text-2xl mb-2">💰</div>
             <h3 class="font-syne font-bold text-base mb-1">Rent Out Fast</h3>
@@ -243,8 +295,8 @@ tailwind.config = {
     </div>
   </div>
 
-  <!-- AGENT PROBLEM COMPARISON -->
-  <div class="bg-dark py-16 sm:py-20 px-4">
+  <!-- AGENT PROBLEM -->
+  <div class="bg-dark py-14 sm:py-20 px-4">
     <div class="max-w-xl mx-auto text-center">
       <h2 class="font-syne font-extrabold text-white text-2xl sm:text-3xl lg:text-4xl tracking-tight mb-2">The Agent Problem — In Numbers</h2>
       <p class="text-[#8ab0a4] text-sm sm:text-base mb-8">This is what happens in Lagos and Ogun State every single day</p>
@@ -254,14 +306,14 @@ tailwind.config = {
           <div class="text-red-400 font-syne text-xs font-bold uppercase tracking-widest mb-3">With Agent</div>
           <div class="text-white font-syne font-extrabold text-4xl">₦650,000</div>
           <div class="text-[#8ab0a4] text-xs mt-1 mb-3">What you pay</div>
-          <div class="text-[#8ab0a4] text-xs leading-relaxed">Includes ₦250,000 agent inflation. You don't even know what the landlord actually charges.</div>
+          <p class="text-[#8ab0a4] text-xs leading-relaxed">Includes ₦250,000 agent inflation. You don't even know what the landlord actually charges.</p>
         </div>
         <div class="bg-green/10 border border-green/30 rounded-2xl p-6 text-left">
           <div class="text-3xl mb-3">✅</div>
           <div class="text-green font-syne text-xs font-bold uppercase tracking-widest mb-3">With NaijaHomes</div>
           <div class="text-white font-syne font-extrabold text-4xl">₦400,000</div>
           <div class="text-[#8ab0a4] text-xs mt-1 mb-3">What you actually pay</div>
-          <div class="text-[#8ab0a4] text-xs leading-relaxed">Landlord's actual price, transparent and direct. You save ₦250,000 — real money.</div>
+          <p class="text-[#8ab0a4] text-xs leading-relaxed">Landlord's actual price, transparent and direct. You save ₦250,000 — real money.</p>
         </div>
       </div>
     </div>
@@ -275,7 +327,7 @@ tailwind.config = {
   </footer>
 </div>
 
-<!-- ================================================================ CLIENT / SEARCH PAGE -->
+<!-- =========================================================== CLIENT / SEARCH PAGE -->
 <div id="page-client" class="page">
 
   <!-- Search Hero -->
@@ -283,32 +335,34 @@ tailwind.config = {
     <div class="max-w-4xl mx-auto">
       <h2 class="font-syne font-extrabold text-white text-2xl sm:text-3xl tracking-tight mb-1">Find Your Next Home</h2>
       <p class="text-[#8ab0a4] text-sm mb-5">Browse verified landlord listings in Lagos &amp; Ogun State — zero agent fees.</p>
-      <div class="flex flex-col sm:flex-row gap-3">
+      <div class="flex flex-col gap-3">
         <input type="text" id="searchQuery" oninput="filterListings()" placeholder="🔍  Area, estate, or street..."
-          class="flex-1 bg-white/10 border border-white/15 text-white placeholder-white/40 px-4 py-3 rounded-xl text-sm focus:border-green focus:bg-white/15 transition-all outline-none"/>
-        <select id="filterState" onchange="filterListings()"
-          class="sm:w-36 bg-white/10 border border-white/15 text-white px-3 py-3 rounded-xl text-sm outline-none cursor-pointer" style="color:rgba(255,255,255,.85)">
-          <option value="" style="background:#0D1F1A">All States</option>
-          <option value="Lagos" style="background:#0D1F1A">Lagos State</option>
-          <option value="Ogun" style="background:#0D1F1A">Ogun State</option>
-        </select>
-        <select id="filterType" onchange="filterListings()"
-          class="sm:w-36 bg-white/10 border border-white/15 text-white px-3 py-3 rounded-xl text-sm outline-none cursor-pointer" style="color:rgba(255,255,255,.85)">
-          <option value="" style="background:#0D1F1A">All Types</option>
-          <option value="Self Contain" style="background:#0D1F1A">Self Contain</option>
-          <option value="1 Bedroom" style="background:#0D1F1A">1 Bedroom</option>
-          <option value="2 Bedroom" style="background:#0D1F1A">2 Bedroom</option>
-          <option value="3 Bedroom" style="background:#0D1F1A">3 Bedroom</option>
-          <option value="Duplex" style="background:#0D1F1A">Duplex</option>
-        </select>
-        <button onclick="filterListings()" class="bg-green text-white font-semibold px-6 py-3 rounded-xl text-sm hover:bg-green-dark transition-all whitespace-nowrap">Search</button>
+          class="w-full bg-white/10 border border-white/15 text-white placeholder-white/40 px-4 py-3 rounded-xl text-sm focus:border-green focus:bg-white/15 transition-all outline-none"/>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+          <select id="filterState" onchange="filterListings()"
+            class="bg-white/10 border border-white/15 text-white px-3 py-3 rounded-xl text-sm outline-none cursor-pointer" style="color:rgba(255,255,255,.85)">
+            <option value="" style="background:#0D1F1A">All States</option>
+            <option value="Lagos" style="background:#0D1F1A">Lagos State</option>
+            <option value="Ogun" style="background:#0D1F1A">Ogun State</option>
+          </select>
+          <select id="filterType" onchange="filterListings()"
+            class="bg-white/10 border border-white/15 text-white px-3 py-3 rounded-xl text-sm outline-none cursor-pointer" style="color:rgba(255,255,255,.85)">
+            <option value="" style="background:#0D1F1A">All Types</option>
+            <option value="Self Contain" style="background:#0D1F1A">Self Contain</option>
+            <option value="1 Bedroom" style="background:#0D1F1A">1 Bedroom</option>
+            <option value="2 Bedroom" style="background:#0D1F1A">2 Bedroom</option>
+            <option value="3 Bedroom" style="background:#0D1F1A">3 Bedroom</option>
+            <option value="Duplex" style="background:#0D1F1A">Duplex</option>
+          </select>
+          <button onclick="filterListings()" class="col-span-2 sm:col-span-1 bg-green text-white font-semibold px-6 py-3 rounded-xl text-sm hover:bg-green-dark transition-all">Search</button>
+        </div>
       </div>
     </div>
   </div>
 
   <!-- Filter Chips -->
   <div class="bg-white border-b border-border px-4 py-3 overflow-x-auto">
-    <div class="flex gap-2 items-center min-w-max sm:flex-wrap sm:min-w-0">
+    <div class="flex gap-2 items-center min-w-max">
       <span class="text-muted text-xs font-bold uppercase tracking-wider shrink-0">Filter:</span>
       <button class="chip filter-chip px-4 py-1.5 rounded-full border border-border text-xs font-medium text-muted bg-white hover:bg-green hover:border-green hover:text-white active-chip" onclick="setFilter(this,'')">All</button>
       <button class="chip filter-chip px-4 py-1.5 rounded-full border border-border text-xs font-medium text-muted bg-white hover:bg-green hover:border-green hover:text-white" onclick="setFilter(this,'under200')">Under ₦200k</button>
@@ -319,7 +373,7 @@ tailwind.config = {
     </div>
   </div>
 
-  <!-- Listings -->
+  <!-- Listings Grid -->
   <div class="max-w-7xl mx-auto px-4 py-6 sm:py-8">
     <div class="flex justify-between items-center mb-5 flex-wrap gap-3">
       <h3 id="listingsCount" class="font-syne font-bold text-lg">12 Properties Found</h3>
@@ -332,17 +386,16 @@ tailwind.config = {
         </select>
       </div>
     </div>
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5" id="listingsGrid"></div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5" id="listingsGrid"></div>
   </div>
 </div>
 
-<!-- ================================================================ LANDLORD DASHBOARD -->
+<!-- =========================================================== LANDLORD DASHBOARD -->
 <div id="page-landlord" class="page">
   <div class="flex min-h-[calc(100vh-64px)]">
 
-    <!-- SIDEBAR (hidden on mobile, shown via toggle) -->
-    <aside id="ll-sidebar" class="hidden lg:flex flex-col w-56 bg-dark shrink-0 p-4">
-      <!-- Profile -->
+    <!-- SIDEBAR -->
+    <aside class="hidden lg:flex flex-col w-56 bg-dark shrink-0 p-4">
       <div class="flex items-center gap-3 bg-white/6 rounded-xl p-3 mb-5">
         <div class="w-10 h-10 shrink-0 rounded-full bg-green flex items-center justify-center font-syne font-extrabold text-white text-sm">AO</div>
         <div>
@@ -351,72 +404,62 @@ tailwind.config = {
         </div>
       </div>
       <div class="text-muted text-[10px] font-bold uppercase tracking-widest px-2 mb-2">Main</div>
-      <button class="ll-nav-btn flex items-center gap-3 px-3 py-2.5 rounded-xl text-[#8ab0a4] text-sm hover:bg-white/6 hover:text-white transition-all mb-0.5 active-nav" onclick="llTab('dashboard',this)">
-        <span class="w-5 text-center">📊</span> Dashboard
-      </button>
-      <button class="ll-nav-btn flex items-center gap-3 px-3 py-2.5 rounded-xl text-[#8ab0a4] text-sm hover:bg-white/6 hover:text-white transition-all mb-0.5" onclick="llTab('add',this)">
-        <span class="w-5 text-center">➕</span> Add Listing
-      </button>
-      <button class="ll-nav-btn flex items-center gap-3 px-3 py-2.5 rounded-xl text-[#8ab0a4] text-sm hover:bg-white/6 hover:text-white transition-all mb-0.5" onclick="llTab('mylistings',this)">
-        <span class="w-5 text-center">🏠</span> My Listings
-      </button>
+      <button class="ll-nav-btn flex items-center gap-3 px-3 py-2.5 rounded-xl text-[#8ab0a4] text-sm hover:bg-white/6 hover:text-white transition-all mb-0.5 active-nav" onclick="llTab('dashboard',this)"><span class="w-5 text-center">📊</span> Dashboard</button>
+      <button class="ll-nav-btn flex items-center gap-3 px-3 py-2.5 rounded-xl text-[#8ab0a4] text-sm hover:bg-white/6 hover:text-white transition-all mb-0.5" onclick="llTab('add',this)"><span class="w-5 text-center">➕</span> Add Listing</button>
+      <button class="ll-nav-btn flex items-center gap-3 px-3 py-2.5 rounded-xl text-[#8ab0a4] text-sm hover:bg-white/6 hover:text-white transition-all mb-0.5" onclick="llTab('mylistings',this)"><span class="w-5 text-center">🏠</span> My Listings</button>
       <div class="text-muted text-[10px] font-bold uppercase tracking-widest px-2 mb-2 mt-4">Account</div>
       <button class="ll-nav-btn flex items-center gap-3 px-3 py-2.5 rounded-xl text-[#8ab0a4] text-sm hover:bg-white/6 hover:text-white transition-all mb-0.5" onclick="llTab('enquiries',this)">
         <span class="w-5 text-center">💬</span> Enquiries
         <span class="ml-auto bg-green text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">3</span>
       </button>
-      <button class="ll-nav-btn flex items-center gap-3 px-3 py-2.5 rounded-xl text-[#8ab0a4] text-sm hover:bg-white/6 hover:text-white transition-all mb-0.5">
-        <span class="w-5 text-center">⚙️</span> Settings
-      </button>
-      <button class="ll-nav-btn flex items-center gap-3 px-3 py-2.5 rounded-xl text-[#8ab0a4] text-sm hover:bg-white/6 hover:text-white transition-all">
-        <span class="w-5 text-center">🚪</span> Sign Out
-      </button>
+      <button class="ll-nav-btn flex items-center gap-3 px-3 py-2.5 rounded-xl text-[#8ab0a4] text-sm hover:bg-white/6 hover:text-white transition-all mb-0.5"><span class="w-5 text-center">⚙️</span> Settings</button>
+      <button class="ll-nav-btn flex items-center gap-3 px-3 py-2.5 rounded-xl text-[#8ab0a4] text-sm hover:bg-white/6 hover:text-white transition-all"><span class="w-5 text-center">🚪</span> Sign Out</button>
     </aside>
 
     <!-- MAIN CONTENT -->
     <main class="flex-1 overflow-y-auto bg-soft p-4 sm:p-6 lg:p-8">
 
-      <!-- Mobile Landlord Nav Tabs -->
-      <div class="lg:hidden flex overflow-x-auto gap-2 mb-5 pb-1">
+      <!-- Mobile LL Nav -->
+      <div class="lg:hidden flex overflow-x-auto gap-2 mb-5 pb-1 -mx-4 px-4">
         <button class="ll-nav-btn shrink-0 px-4 py-2 rounded-xl bg-white border border-border text-sm font-medium text-muted hover:bg-green hover:text-white hover:border-green transition-all active-nav" onclick="llTab('dashboard',this)">📊 Dashboard</button>
         <button class="ll-nav-btn shrink-0 px-4 py-2 rounded-xl bg-white border border-border text-sm font-medium text-muted hover:bg-green hover:text-white hover:border-green transition-all" onclick="llTab('add',this)">➕ Add Listing</button>
         <button class="ll-nav-btn shrink-0 px-4 py-2 rounded-xl bg-white border border-border text-sm font-medium text-muted hover:bg-green hover:text-white hover:border-green transition-all" onclick="llTab('mylistings',this)">🏠 My Listings</button>
         <button class="ll-nav-btn shrink-0 px-4 py-2 rounded-xl bg-white border border-border text-sm font-medium text-muted hover:bg-green hover:text-white hover:border-green transition-all" onclick="llTab('enquiries',this)">💬 Enquiries</button>
       </div>
 
-      <!-- ---- DASHBOARD TAB ---- -->
+      <!-- DASHBOARD TAB -->
       <div id="ll-dashboard" class="ll-tab-content active">
         <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-6">
           <div>
             <h2 class="font-syne font-extrabold text-2xl sm:text-3xl tracking-tight">Good morning, Ade 👋</h2>
             <p class="text-muted text-sm mt-1">Here's how your listings are performing today.</p>
           </div>
-          <button onclick="llTab('add',null)" class="shrink-0 bg-green text-white px-5 py-2.5 rounded-xl text-sm font-semibold hover:bg-green-dark transition-all">+ Add New Listing</button>
+          <button onclick="llTab('add',null)" class="shrink-0 bg-green text-white px-5 py-2.5 rounded-xl text-sm font-semibold hover:bg-green-dark transition-all w-full sm:w-auto">+ Add New Listing</button>
         </div>
 
         <!-- Stat Cards -->
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-6">
           <div class="bg-white rounded-2xl p-4 sm:p-5 border border-border">
             <div class="w-10 h-10 bg-green-light rounded-xl flex items-center justify-center text-lg mb-3">🏠</div>
-            <div class="font-syne font-extrabold text-3xl">4</div>
+            <div class="font-syne font-extrabold text-2xl sm:text-3xl">4</div>
             <div class="text-muted text-xs mt-0.5">Active Listings</div>
             <div class="text-green text-xs font-semibold mt-1.5">↑ 1 this month</div>
           </div>
           <div class="bg-white rounded-2xl p-4 sm:p-5 border border-border">
             <div class="w-10 h-10 bg-amber-100 rounded-xl flex items-center justify-center text-lg mb-3">👁️</div>
-            <div class="font-syne font-extrabold text-3xl">237</div>
+            <div class="font-syne font-extrabold text-2xl sm:text-3xl">237</div>
             <div class="text-muted text-xs mt-0.5">Total Views</div>
             <div class="text-green text-xs font-semibold mt-1.5">↑ 48 this week</div>
           </div>
           <div class="bg-white rounded-2xl p-4 sm:p-5 border border-border">
             <div class="w-10 h-10 bg-purple-100 rounded-xl flex items-center justify-center text-lg mb-3">💬</div>
-            <div class="font-syne font-extrabold text-3xl">12</div>
+            <div class="font-syne font-extrabold text-2xl sm:text-3xl">12</div>
             <div class="text-muted text-xs mt-0.5">Enquiries</div>
             <div class="text-green text-xs font-semibold mt-1.5">3 new today</div>
           </div>
           <div class="bg-white rounded-2xl p-4 sm:p-5 border border-border">
             <div class="w-10 h-10 bg-red-100 rounded-xl flex items-center justify-center text-lg mb-3">✅</div>
-            <div class="font-syne font-extrabold text-3xl">2</div>
+            <div class="font-syne font-extrabold text-2xl sm:text-3xl">2</div>
             <div class="text-muted text-xs mt-0.5">Rented Out</div>
             <div class="text-green text-xs font-semibold mt-1.5">This quarter</div>
           </div>
@@ -426,9 +469,9 @@ tailwind.config = {
         <div class="bg-white rounded-2xl border border-border overflow-hidden mb-5">
           <div class="flex justify-between items-center px-5 py-4 border-b border-border">
             <h3 class="font-syne font-bold text-base">🔔 Recent Enquiries</h3>
-            <button class="bg-soft text-muted border-none px-3 py-1.5 rounded-lg text-xs font-medium hover:bg-green-light hover:text-green transition-all" onclick="llTab('enquiries',null)">View All</button>
+            <button class="bg-soft text-muted px-3 py-1.5 rounded-lg text-xs font-medium hover:bg-green-light hover:text-green transition-all" onclick="llTab('enquiries',null)">View All</button>
           </div>
-          <div class="listing-row flex items-center gap-3 px-5 py-4 border-b border-border flex-wrap sm:flex-nowrap">
+          <div class="listing-row flex items-center gap-3 px-4 sm:px-5 py-4 border-b border-border">
             <div class="w-9 h-9 rounded-full bg-green-light flex items-center justify-center text-green font-bold text-sm shrink-0">TJ</div>
             <div class="flex-1 min-w-0">
               <div class="text-sm font-semibold">Tunde Jimoh</div>
@@ -439,7 +482,7 @@ tailwind.config = {
               <span class="bg-green-100 text-green-700 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wide">New</span>
             </div>
           </div>
-          <div class="listing-row flex items-center gap-3 px-5 py-4 border-b border-border flex-wrap sm:flex-nowrap">
+          <div class="listing-row flex items-center gap-3 px-4 sm:px-5 py-4 border-b border-border">
             <div class="w-9 h-9 rounded-full bg-green-light flex items-center justify-center text-green font-bold text-sm shrink-0">FA</div>
             <div class="flex-1 min-w-0">
               <div class="text-sm font-semibold">Fatima Aliyu</div>
@@ -450,7 +493,7 @@ tailwind.config = {
               <span class="bg-amber-100 text-amber-700 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wide">Replied</span>
             </div>
           </div>
-          <div class="listing-row flex items-center gap-3 px-5 py-4 flex-wrap sm:flex-nowrap">
+          <div class="listing-row flex items-center gap-3 px-4 sm:px-5 py-4">
             <div class="w-9 h-9 rounded-full bg-green-light flex items-center justify-center text-green font-bold text-sm shrink-0">KO</div>
             <div class="flex-1 min-w-0">
               <div class="text-sm font-semibold">Kunle Osei</div>
@@ -463,20 +506,18 @@ tailwind.config = {
           </div>
         </div>
 
-        <!-- Dashboard listings -->
         <div id="ll-dashboard-listings"></div>
       </div>
 
-      <!-- ---- ADD LISTING TAB ---- -->
+      <!-- ADD LISTING TAB -->
       <div id="ll-add" class="ll-tab-content">
         <div class="mb-6">
           <h2 class="font-syne font-extrabold text-2xl sm:text-3xl tracking-tight">Add New Listing</h2>
           <p class="text-muted text-sm mt-1">Fill in the details below so tenants can find and contact you directly.</p>
         </div>
 
-        <!-- Property Details -->
-        <div class="bg-white rounded-2xl p-5 sm:p-6 border border-border mb-4">
-          <h3 class="font-syne font-bold text-base mb-5 flex items-center gap-2">📍 Property Details</h3>
+        <div class="bg-white rounded-2xl p-4 sm:p-6 border border-border mb-4">
+          <h3 class="font-syne font-bold text-base mb-5">📍 Property Details</h3>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div class="flex flex-col gap-1.5">
               <label class="text-muted text-xs font-bold uppercase tracking-wider">Property Title</label>
@@ -513,8 +554,7 @@ tailwind.config = {
           </div>
         </div>
 
-        <!-- Amenities -->
-        <div class="bg-white rounded-2xl p-5 sm:p-6 border border-border mb-4">
+        <div class="bg-white rounded-2xl p-4 sm:p-6 border border-border mb-4">
           <h3 class="font-syne font-bold text-base mb-5">🛏️ Amenities &amp; Features</h3>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-5">
             <div class="flex flex-col gap-1.5">
@@ -544,7 +584,7 @@ tailwind.config = {
           </div>
           <div>
             <p class="text-muted text-xs font-bold uppercase tracking-wider mb-3">Tick all that apply:</p>
-            <div class="flex flex-wrap gap-4">
+            <div class="grid grid-cols-2 sm:flex sm:flex-wrap gap-3 sm:gap-4">
               <label class="flex items-center gap-2 text-sm text-text cursor-pointer"><input type="checkbox" class="w-4 h-4 accent-green"/> Pre-paid Electricity</label>
               <label class="flex items-center gap-2 text-sm text-text cursor-pointer"><input type="checkbox" class="w-4 h-4 accent-green" checked/> Running Water</label>
               <label class="flex items-center gap-2 text-sm text-text cursor-pointer"><input type="checkbox" class="w-4 h-4 accent-green"/> Security Guard</label>
@@ -557,13 +597,12 @@ tailwind.config = {
           </div>
         </div>
 
-        <!-- Photos -->
-        <div class="bg-white rounded-2xl p-5 sm:p-6 border border-border mb-4">
+        <div class="bg-white rounded-2xl p-4 sm:p-6 border border-border mb-4">
           <h3 class="font-syne font-bold text-base mb-5">📸 Photos &amp; Videos</h3>
-          <div class="upload-zone rounded-2xl p-10 text-center cursor-pointer" onclick="showToast('📸 Photo upload — connect to Firebase Storage or Cloudinary in production')">
+          <div class="upload-zone rounded-2xl p-8 sm:p-10 text-center cursor-pointer" onclick="showToast('📸 Photo upload — connect to Firebase Storage or Cloudinary in production')">
             <div class="text-4xl mb-3">📷</div>
             <h4 class="font-syne font-bold text-base mb-1">Upload Property Photos</h4>
-            <p class="text-muted text-xs leading-relaxed">Drag &amp; drop or click to upload. JPG, PNG, MP4. Up to 20 files, 10MB each.<br/>Good photos = 3× more enquiries.</p>
+            <p class="text-muted text-xs leading-relaxed">Drag &amp; drop or click to upload. JPG, PNG, MP4.<br/>Up to 20 files, 10MB each. Good photos = 3× more enquiries.</p>
           </div>
           <div class="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 gap-3 mt-4">
             <div class="aspect-square rounded-xl bg-green-light flex items-center justify-center text-2xl border-2 border-border">🛋️</div>
@@ -571,11 +610,9 @@ tailwind.config = {
             <div class="aspect-square rounded-xl bg-green-light flex items-center justify-center text-2xl border-2 border-border">🚿</div>
             <div class="aspect-square rounded-xl bg-green-light flex items-center justify-center text-2xl border-2 border-border">🏠</div>
           </div>
-          <p class="text-muted text-xs mt-3">💡 Tip: Upload photos of the living room, bedroom, kitchen, bathroom, and outside. Videos get 5× more enquiries.</p>
         </div>
 
-        <!-- Contact & Terms -->
-        <div class="bg-white rounded-2xl p-5 sm:p-6 border border-border mb-5">
+        <div class="bg-white rounded-2xl p-4 sm:p-6 border border-border mb-5">
           <h3 class="font-syne font-bold text-base mb-5">📞 Contact &amp; Terms</h3>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div class="flex flex-col gap-1.5">
@@ -598,32 +635,32 @@ tailwind.config = {
             </div>
             <div class="sm:col-span-2 flex flex-col gap-1.5">
               <label class="text-muted text-xs font-bold uppercase tracking-wider">Special Conditions (Optional)</label>
-              <input id="newConditions" type="text" placeholder="e.g. No pets, Working professionals only, Couples preferred" class="border border-border rounded-xl px-3 py-2.5 text-sm text-text"/>
+              <input id="newConditions" type="text" placeholder="e.g. No pets, Working professionals only" class="border border-border rounded-xl px-3 py-2.5 text-sm text-text"/>
             </div>
           </div>
           <div class="mt-4 p-4 bg-green-light rounded-xl text-xs text-dark-mid leading-relaxed">
-            <strong>📌 NaijaHomes Commitment:</strong> By listing here, you confirm that you are the actual owner or authorized representative of this property. You agree that the price displayed is the actual rent with <strong>no hidden agent fees</strong>. This builds trust and fills your property faster.
+            <strong>📌 NaijaHomes Commitment:</strong> By listing here, you confirm that you are the actual owner or authorized representative of this property, and that the price displayed is the actual rent with <strong>no hidden agent fees</strong>.
           </div>
         </div>
 
-        <button onclick="submitListing()" class="flex items-center gap-2 bg-green text-white font-syne font-bold px-8 py-4 rounded-2xl text-base hover:bg-green-dark hover:-translate-y-0.5 hover:shadow-[0_6px_20px_rgba(0,168,107,0.25)] transition-all">
+        <button onclick="submitListing()" class="w-full sm:w-auto flex items-center justify-center gap-2 bg-green text-white font-syne font-bold px-8 py-4 rounded-2xl text-base hover:bg-green-dark hover:-translate-y-0.5 hover:shadow-[0_6px_20px_rgba(0,168,107,0.25)] transition-all">
           🏠 Publish Listing
         </button>
       </div>
 
-      <!-- ---- MY LISTINGS TAB ---- -->
+      <!-- MY LISTINGS TAB -->
       <div id="ll-mylistings" class="ll-tab-content">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
           <div>
             <h2 class="font-syne font-extrabold text-2xl sm:text-3xl tracking-tight">My Listings</h2>
             <p class="text-muted text-sm mt-1">Manage all your properties in one place.</p>
           </div>
-          <button onclick="llTab('add',null)" class="shrink-0 bg-green text-white px-5 py-2.5 rounded-xl text-sm font-semibold hover:bg-green-dark transition-all">+ Add New</button>
+          <button onclick="llTab('add',null)" class="w-full sm:w-auto shrink-0 bg-green text-white px-5 py-2.5 rounded-xl text-sm font-semibold hover:bg-green-dark transition-all">+ Add New</button>
         </div>
         <div class="bg-white rounded-2xl border border-border overflow-hidden" id="myListingsTable"></div>
       </div>
 
-      <!-- ---- ENQUIRIES TAB ---- -->
+      <!-- ENQUIRIES TAB -->
       <div id="ll-enquiries" class="ll-tab-content">
         <div class="mb-5">
           <h2 class="font-syne font-extrabold text-2xl sm:text-3xl tracking-tight">Enquiries</h2>
@@ -633,8 +670,7 @@ tailwind.config = {
           <div class="px-5 py-4 border-b border-border">
             <h3 class="font-syne font-bold text-base">All Enquiries (12)</h3>
           </div>
-          <!-- Enquiry 1 -->
-          <div class="listing-row flex items-start gap-3 px-5 py-4 border-b border-border flex-wrap sm:flex-nowrap">
+          <div class="listing-row flex items-start gap-3 px-4 sm:px-5 py-4 border-b border-border">
             <div class="w-10 h-10 shrink-0 rounded-full bg-green-light flex items-center justify-center text-green font-bold">TJ</div>
             <div class="flex-1 min-w-0">
               <div class="text-sm font-semibold mb-0.5">Tunde Jimoh</div>
@@ -649,8 +685,7 @@ tailwind.config = {
               </div>
             </div>
           </div>
-          <!-- Enquiry 2 -->
-          <div class="listing-row flex items-start gap-3 px-5 py-4 flex-wrap sm:flex-nowrap">
+          <div class="listing-row flex items-start gap-3 px-4 sm:px-5 py-4">
             <div class="w-10 h-10 shrink-0 rounded-full bg-green-light flex items-center justify-center text-green font-bold">FA</div>
             <div class="flex-1 min-w-0">
               <div class="text-sm font-semibold mb-0.5">Fatima Aliyu</div>
@@ -659,9 +694,7 @@ tailwind.config = {
             </div>
             <div class="flex flex-col gap-2 items-end shrink-0">
               <span class="bg-amber-100 text-amber-700 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">Replied</span>
-              <div class="flex gap-1.5">
-                <button onclick="showToast('📱 Opening WhatsApp for Fatima...')" class="bg-[#25D366] text-white text-xs font-semibold px-3 py-1.5 rounded-lg hover:bg-[#1da851] transition-all">WhatsApp</button>
-              </div>
+              <button onclick="showToast('📱 Opening WhatsApp for Fatima...')" class="bg-[#25D366] text-white text-xs font-semibold px-3 py-1.5 rounded-lg hover:bg-[#1da851] transition-all">WhatsApp</button>
             </div>
           </div>
         </div>
@@ -671,71 +704,75 @@ tailwind.config = {
   </div>
 </div>
 
-<!-- ================================================================ MODAL -->
+<!-- MODAL -->
 <div class="modal-overlay" id="listingModal" onclick="closeModal(event)">
   <div class="bg-white rounded-2xl w-full max-w-xl max-h-[90vh] overflow-y-auto modal-scroll" id="modalContent"></div>
 </div>
 
-<!-- ================================================================ TOAST -->
+<!-- TOAST -->
 <div class="toast" id="toast">
   <div class="bg-dark text-white px-5 py-3.5 rounded-xl text-sm font-medium flex items-center gap-3 border-l-4 border-green shadow-xl">
     ✅ <span id="toastMsg"></span>
   </div>
 </div>
 
-<style>
-  /* Active chip */
-  .filter-chip.active-chip{background:#00A86B;border-color:#00A86B;color:#fff;}
-  /* Active nav */
-  .ll-nav-btn.active-nav{background:#00A86B;color:#fff;}
-  /* Active page nav tab */
-  .nav-tab.active-nav-tab{background:#00A86B;color:#fff;}
-</style>
-
 <script>
 // ===== DATA =====
 const listings = [
   {id:1,title:'Spacious 2-Bedroom Flat',type:'2 Bedroom',state:'Lagos',area:'Ikorodu',price:350000,beds:2,baths:2,furnished:false,verified:true,emoji:'🏘️',landlord:'Ade Okonkwo',initials:'AO',phone:'08012345678',tags:['Running Water','Car Park','Pre-paid NEPA'],desc:'Clean and well-maintained 2-bedroom flat in a serene environment in Ikorodu. Accessible road, close to market and schools. No agents involved — contact landlord directly.'},
-  {id:2,title:'Self Contain Room',type:'Self Contain',state:'Lagos',area:'Surulere',price:180000,beds:1,baths:1,furnished:false,verified:true,emoji:'🏠',landlord:'Mrs Bola Adeyemi',initials:'BA',phone:'08034567890',tags:['Borehole','Security'],desc:'Newly renovated self-contain with wardrobe and POP ceiling. Quiet compound in Surulere. Ideal for single professional or student. Landlord lives in compound.'},
-  {id:3,title:'Mini Flat — Furnished',type:'1 Bedroom',state:'Ogun',area:'Sagamu',price:220000,beds:1,baths:1,furnished:true,verified:true,emoji:'🛋️',landlord:'Chukwuemeka Obi',initials:'CO',phone:'08098765432',tags:['Furnished','Borehole','Generator'],desc:'Furnished mini flat in Sagamu. Includes kitchen cabinet, wardrobe, and fan. Generator backup available. Quiet street off the expressway.'},
-  {id:4,title:'3-Bedroom Flat with BQ',type:'3 Bedroom',state:'Lagos',area:'Lekki Phase 1',price:1200000,beds:3,baths:3,furnished:false,verified:true,emoji:'🏗️',landlord:'Alhaja Rasheedat',initials:'AR',phone:'08055544433',tags:['CCTV','Car Park','Security','Running Water'],desc:'Spacious 3-bedroom flat with BQ in Lekki Phase 1. Gated estate with 24hr security, CCTV, and ample parking. Tiled throughout.'},
-  {id:5,title:'1-Bedroom Apartment',type:'1 Bedroom',state:'Lagos',area:'Yaba',price:280000,beds:1,baths:1,furnished:false,verified:false,emoji:'🏢',landlord:'Mr Seun Adekoya',initials:'SA',phone:'08061122334',tags:['Close to UNILAG','Running Water'],desc:'1-bedroom flat close to UNILAG and TBS. Very accessible area in Yaba. Good for students and young professionals.'},
+  {id:2,title:'Self Contain Room',type:'Self Contain',state:'Lagos',area:'Surulere',price:180000,beds:1,baths:1,furnished:false,verified:true,emoji:'🏠',landlord:'Mrs Bola Adeyemi',initials:'BA',phone:'08034567890',tags:['Borehole','Security'],desc:'Newly renovated self-contain with wardrobe and POP ceiling. Quiet compound in Surulere. Ideal for single professional or student.'},
+  {id:3,title:'Mini Flat — Furnished',type:'1 Bedroom',state:'Ogun',area:'Sagamu',price:220000,beds:1,baths:1,furnished:true,verified:true,emoji:'🛋️',landlord:'Chukwuemeka Obi',initials:'CO',phone:'08098765432',tags:['Furnished','Borehole','Generator'],desc:'Furnished mini flat in Sagamu. Includes kitchen cabinet, wardrobe, and fan. Generator backup available.'},
+  {id:4,title:'3-Bedroom Flat with BQ',type:'3 Bedroom',state:'Lagos',area:'Lekki Phase 1',price:1200000,beds:3,baths:3,furnished:false,verified:true,emoji:'🏗️',landlord:'Alhaja Rasheedat',initials:'AR',phone:'08055544433',tags:['CCTV','Car Park','Security','Running Water'],desc:'Spacious 3-bedroom flat with BQ in Lekki Phase 1. Gated estate with 24hr security, CCTV, and ample parking.'},
+  {id:5,title:'1-Bedroom Apartment',type:'1 Bedroom',state:'Lagos',area:'Yaba',price:280000,beds:1,baths:1,furnished:false,verified:false,emoji:'🏢',landlord:'Mr Seun Adekoya',initials:'SA',phone:'08061122334',tags:['Close to UNILAG','Running Water'],desc:'1-bedroom flat close to UNILAG and TBS. Very accessible area in Yaba.'},
   {id:6,title:'Bungalow — 3 Bedrooms',type:'3 Bedroom',state:'Ogun',area:'Abeokuta',price:420000,beds:3,baths:2,furnished:false,verified:true,emoji:'🏡',landlord:'Chief Festus Adunola',initials:'FA',phone:'08077765543',tags:['Borehole','Large Compound','Running Water'],desc:'3-bedroom bungalow with a large compound in Abeokuta. Quiet residential area, suitable for a family.'},
   {id:7,title:'Duplex — Executive 4-Bedroom',type:'Duplex',state:'Lagos',area:'Ikeja GRA',price:2500000,beds:4,baths:4,furnished:false,verified:true,emoji:'🏰',landlord:'Mrs Ngozi Eze',initials:'NE',phone:'08089900112',tags:['Generator','CCTV','Car Park','Security'],desc:'Executive 4-bedroom duplex in the prestigious Ikeja GRA. 24hr security, large car park, standby generator.'},
-  {id:8,title:'Self Contain — New Building',type:'Self Contain',state:'Ogun',area:'Ota',price:120000,beds:1,baths:1,furnished:false,verified:false,emoji:'🏗️',landlord:'Brother James Okonkwo',initials:'JO',phone:'08023344556',tags:['New Building','Running Water'],desc:'Newly built self-contain in Ota, Ogun State. Very affordable. New tiles, new plumbing. Ideal for someone working in the Ota industrial area.'},
+  {id:8,title:'Self Contain — New Building',type:'Self Contain',state:'Ogun',area:'Ota',price:120000,beds:1,baths:1,furnished:false,verified:false,emoji:'🏗️',landlord:'Brother James Okonkwo',initials:'JO',phone:'08023344556',tags:['New Building','Running Water'],desc:'Newly built self-contain in Ota, Ogun State. Very affordable. New tiles, new plumbing.'},
 ];
 
 let activeFilter = '';
 let filteredData = [...listings];
 
-function fmt(p){return '₦'+p.toLocaleString('en-NG');}
+function fmt(p){ return '₦' + p.toLocaleString('en-NG'); }
+
+// ===== MOBILE MENU =====
+function toggleMenu(){
+  const menu = document.getElementById('mobile-menu');
+  const ham  = document.getElementById('hamburger');
+  menu.classList.toggle('open');
+  ham.classList.toggle('ham-open');
+}
+function closeMenu(){
+  document.getElementById('mobile-menu').classList.remove('open');
+  document.getElementById('hamburger').classList.remove('ham-open');
+}
 
 // ===== PAGES =====
-function showPage(name,btn){
-  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-  document.getElementById('page-'+name).classList.add('active');
-  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active-nav-tab'));
-  const map={landing:0,client:1,landlord:2};
-  if(map[name]!==undefined) document.querySelectorAll('.nav-tab')[map[name]].classList.add('active-nav-tab');
-  if(name==='client') renderListings(listings);
-  if(name==='landlord'){renderMyListings();renderDashboardListings();}
-  document.getElementById('mobile-menu').classList.remove('open');
+function showPage(name, btn){
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active-nav-tab'));
+  const map = { landing: 0, client: 1, landlord: 2 };
+  if(map[name] !== undefined) document.querySelectorAll('.nav-tab')[map[name]].classList.add('active-nav-tab');
+  if(name === 'client') renderListings(listings);
+  if(name === 'landlord'){ renderMyListings(); renderDashboardListings(); }
+  closeMenu();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 // ===== RENDER LISTINGS =====
 function renderListings(data){
-  const grid=document.getElementById('listingsGrid');
-  document.getElementById('listingsCount').textContent=data.length+' Properties Found';
+  const grid = document.getElementById('listingsGrid');
+  document.getElementById('listingsCount').textContent = data.length + ' Properties Found';
   if(!data.length){
-    grid.innerHTML='<div class="col-span-full text-center py-16 text-muted">😕 No listings match your search. Try different filters.</div>';
+    grid.innerHTML = '<div class="col-span-full text-center py-16 text-muted">😕 No listings match your search. Try different filters.</div>';
     return;
   }
-  grid.innerHTML=data.map(l=>`
+  grid.innerHTML = data.map(l => `
     <div class="listing-card bg-white rounded-2xl overflow-hidden border border-border cursor-pointer hover:border-green" onclick="openModal(${l.id})">
-      <div class="prop-thumb h-48 flex items-center justify-center text-6xl relative">
+      <div class="prop-thumb h-44 sm:h-48 flex items-center justify-center text-6xl relative">
         ${l.emoji}
         <span class="absolute top-3 left-3 bg-green text-white text-[10px] font-bold px-2 py-0.5 rounded-md uppercase tracking-wide">${l.type}</span>
-        ${l.verified?'<span class="absolute top-3 right-3 bg-black/60 text-white text-[10px] font-semibold px-2 py-0.5 rounded-md flex items-center gap-1">✅ Verified</span>':''}
+        ${l.verified ? '<span class="absolute top-3 right-3 bg-black/60 text-white text-[10px] font-semibold px-2 py-0.5 rounded-md">✅ Verified</span>' : ''}
       </div>
       <div class="p-4">
         <div class="font-syne font-extrabold text-green text-xl">${fmt(l.price)}<span class="text-muted text-xs font-dm font-normal">/year</span></div>
@@ -744,8 +781,8 @@ function renderListings(data){
         <div class="flex flex-wrap gap-1.5 mb-3">
           <span class="bg-soft text-dark-mid text-xs px-2 py-0.5 rounded-md font-medium">🛏 ${l.beds} Bed</span>
           <span class="bg-soft text-dark-mid text-xs px-2 py-0.5 rounded-md font-medium">🚿 ${l.baths} Bath</span>
-          ${l.furnished?'<span class="bg-amber-50 text-amber-800 text-xs px-2 py-0.5 rounded-md font-medium">🛋️ Furnished</span>':''}
-          ${l.tags.slice(0,1).map(t=>`<span class="bg-soft text-dark-mid text-xs px-2 py-0.5 rounded-md font-medium">${t}</span>`).join('')}
+          ${l.furnished ? '<span class="bg-amber-50 text-amber-800 text-xs px-2 py-0.5 rounded-md font-medium">🛋️ Furnished</span>' : ''}
+          ${l.tags.slice(0,1).map(t => `<span class="bg-soft text-dark-mid text-xs px-2 py-0.5 rounded-md font-medium">${t}</span>`).join('')}
         </div>
         <div class="flex justify-between items-center pt-3 border-t border-border">
           <div class="flex items-center gap-2">
@@ -763,54 +800,54 @@ function renderListings(data){
 }
 
 function filterListings(){
-  const q=document.getElementById('searchQuery').value.toLowerCase();
-  const state=document.getElementById('filterState').value;
-  const type=document.getElementById('filterType').value;
-  filteredData=listings.filter(l=>{
-    const mq=!q||l.title.toLowerCase().includes(q)||l.area.toLowerCase().includes(q)||l.state.toLowerCase().includes(q);
-    const ms=!state||l.state===state;
-    const mt=!type||l.type.includes(type.replace(' Bedroom','').replace(' Flat','').trim());
-    return mq&&ms&&mt&&applyChipFilter(l);
+  const q    = document.getElementById('searchQuery').value.toLowerCase();
+  const state = document.getElementById('filterState').value;
+  const type  = document.getElementById('filterType').value;
+  filteredData = listings.filter(l => {
+    const mq = !q || l.title.toLowerCase().includes(q) || l.area.toLowerCase().includes(q) || l.state.toLowerCase().includes(q);
+    const ms = !state || l.state === state;
+    const mt = !type  || l.type.includes(type.replace(' Bedroom','').replace(' Flat','').trim());
+    return mq && ms && mt && applyChipFilter(l);
   });
   renderListings(filteredData);
 }
 
 function applyChipFilter(l){
-  if(!activeFilter)return true;
-  if(activeFilter==='under200')return l.price<200000;
-  if(activeFilter==='under400')return l.price<400000;
-  if(activeFilter==='under700')return l.price<700000;
-  if(activeFilter==='verified')return l.verified;
-  if(activeFilter==='furnished')return l.furnished;
+  if(!activeFilter)       return true;
+  if(activeFilter==='under200')  return l.price < 200000;
+  if(activeFilter==='under400')  return l.price < 400000;
+  if(activeFilter==='under700')  return l.price < 700000;
+  if(activeFilter==='verified')  return l.verified;
+  if(activeFilter==='furnished') return l.furnished;
   return true;
 }
 
-function setFilter(el,val){
-  activeFilter=val;
-  document.querySelectorAll('.filter-chip').forEach(c=>c.classList.remove('active-chip'));
+function setFilter(el, val){
+  activeFilter = val;
+  document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active-chip'));
   el.classList.add('active-chip');
   filterListings();
 }
 
 function sortListings(val){
-  if(val==='price-asc')filteredData.sort((a,b)=>a.price-b.price);
-  else if(val==='price-desc')filteredData.sort((a,b)=>b.price-a.price);
-  else filteredData.sort((a,b)=>a.id-b.id);
+  if(val==='price-asc')  filteredData.sort((a,b) => a.price - b.price);
+  else if(val==='price-desc') filteredData.sort((a,b) => b.price - a.price);
+  else filteredData.sort((a,b) => a.id - b.id);
   renderListings(filteredData);
 }
 
 // ===== MODAL =====
 function openModal(id){
-  const l=listings.find(x=>x.id===id);
-  if(!l)return;
-  document.getElementById('modalContent').innerHTML=`
-    <div class="prop-thumb h-56 sm:h-64 flex items-center justify-center text-7xl relative rounded-t-2xl">
+  const l = listings.find(x => x.id === id);
+  if(!l) return;
+  document.getElementById('modalContent').innerHTML = `
+    <div class="prop-thumb h-52 sm:h-64 flex items-center justify-center text-7xl relative rounded-t-2xl">
       ${l.emoji}
       <button class="absolute top-3 right-3 bg-black/50 text-white w-8 h-8 rounded-full flex items-center justify-center text-base hover:bg-black/70 transition-all" onclick="document.getElementById('listingModal').classList.remove('open')">✕</button>
       <span class="absolute bottom-3 left-3 bg-green text-white text-xs font-bold px-2 py-0.5 rounded-md uppercase">${l.type}</span>
-      ${l.verified?'<span class="absolute bottom-3 right-3 bg-black/60 text-white text-xs font-semibold px-2 py-0.5 rounded-md">✅ Verified Landlord</span>':''}
+      ${l.verified ? '<span class="absolute bottom-3 right-3 bg-black/60 text-white text-xs font-semibold px-2 py-0.5 rounded-md">✅ Verified Landlord</span>' : ''}
     </div>
-    <div class="p-5 sm:p-6">
+    <div class="p-4 sm:p-6">
       <div class="font-syne font-extrabold text-green text-3xl">${fmt(l.price)}<span class="text-muted text-sm font-dm font-normal">/year</span></div>
       <div class="font-syne font-bold text-xl mt-1">${l.title}</div>
       <div class="text-muted text-sm mb-5">📍 ${l.area}, ${l.state} State</div>
@@ -824,20 +861,20 @@ function openModal(id){
       </div>
       <div class="mb-5">
         <h4 class="text-muted text-xs font-bold uppercase tracking-wider mb-3">Features</h4>
-        <div class="flex flex-wrap gap-2">${l.tags.map(t=>`<span class="bg-soft text-dark-mid text-xs px-3 py-1 rounded-lg font-medium">✓ ${t}</span>`).join('')}</div>
+        <div class="flex flex-wrap gap-2">${l.tags.map(t => `<span class="bg-soft text-dark-mid text-xs px-3 py-1 rounded-lg font-medium">✓ ${t}</span>`).join('')}</div>
       </div>
       <div class="mb-5">
         <h4 class="text-muted text-xs font-bold uppercase tracking-wider mb-2">About This Property</h4>
         <p class="text-muted text-sm leading-relaxed">${l.desc}</p>
       </div>
-      <div class="bg-green-light rounded-2xl p-4 sm:p-5 flex gap-4 items-start flex-wrap sm:flex-nowrap">
+      <div class="bg-green-light rounded-2xl p-4 sm:p-5 flex gap-4 items-start">
         <div class="w-12 h-12 shrink-0 rounded-full bg-green flex items-center justify-center font-syne font-extrabold text-white text-base">${l.initials}</div>
         <div class="flex-1 min-w-0">
           <div class="font-bold text-base">${l.landlord}</div>
           <div class="text-muted text-xs mb-3">🔑 Property Owner · Direct Contact · No Agent</div>
           <div class="flex gap-2 flex-wrap">
-            <button onclick="showToast('📞 Calling ${l.landlord} — ${l.phone}')" class="bg-green text-white text-sm font-semibold px-4 py-2 rounded-lg hover:bg-green-dark transition-all flex items-center gap-1.5">📞 Call Now</button>
-            <button onclick="showToast('📱 Opening WhatsApp for ${l.landlord}...')" class="bg-[#25D366] text-white text-sm font-semibold px-4 py-2 rounded-lg hover:bg-[#1da851] transition-all flex items-center gap-1.5">💬 WhatsApp</button>
+            <button onclick="showToast('📞 Calling ${l.landlord} — ${l.phone}')" class="bg-green text-white text-sm font-semibold px-4 py-2 rounded-lg hover:bg-green-dark transition-all">📞 Call Now</button>
+            <button onclick="showToast('📱 Opening WhatsApp for ${l.landlord}...')" class="bg-[#25D366] text-white text-sm font-semibold px-4 py-2 rounded-lg hover:bg-[#1da851] transition-all">💬 WhatsApp</button>
           </div>
         </div>
       </div>
@@ -848,34 +885,33 @@ function openModal(id){
   `;
   document.getElementById('listingModal').classList.add('open');
 }
-
 function closeModal(e){
-  if(e.target.id==='listingModal')document.getElementById('listingModal').classList.remove('open');
+  if(e.target.id === 'listingModal') document.getElementById('listingModal').classList.remove('open');
 }
 
 // ===== LANDLORD TABS =====
-function llTab(tab,navEl){
-  document.querySelectorAll('.ll-tab-content').forEach(t=>t.classList.remove('active'));
-  document.getElementById('ll-'+tab).classList.add('active');
-  document.querySelectorAll('.ll-nav-btn').forEach(n=>n.classList.remove('active-nav'));
-  if(navEl)navEl.classList.add('active-nav');
-  if(tab==='mylistings')renderMyListings();
-  if(tab==='dashboard')renderDashboardListings();
+function llTab(tab, navEl){
+  document.querySelectorAll('.ll-tab-content').forEach(t => t.classList.remove('active'));
+  document.getElementById('ll-' + tab).classList.add('active');
+  document.querySelectorAll('.ll-nav-btn').forEach(n => n.classList.remove('active-nav'));
+  if(navEl) navEl.classList.add('active-nav');
+  if(tab === 'mylistings') renderMyListings();
+  if(tab === 'dashboard')  renderDashboardListings();
 }
 
 function renderMyListings(){
-  const tbl=document.getElementById('myListingsTable');
-  const myProps=listings.slice(0,4);
-  tbl.innerHTML=`<div class="flex justify-between items-center px-5 py-4 border-b border-border"><h3 class="font-syne font-bold text-base">Your Properties (${myProps.length})</h3></div>`+
-  myProps.map((l,i)=>`
-    <div class="listing-row flex items-center gap-3 px-5 py-4 border-b border-border last:border-b-0 flex-wrap sm:flex-nowrap">
+  const tbl = document.getElementById('myListingsTable');
+  const myProps = listings.slice(0, 4);
+  tbl.innerHTML = `<div class="flex justify-between items-center px-5 py-4 border-b border-border"><h3 class="font-syne font-bold text-base">Your Properties (${myProps.length})</h3></div>` +
+  myProps.map((l, i) => `
+    <div class="listing-row flex items-center gap-3 px-4 sm:px-5 py-4 border-b border-border last:border-b-0 flex-wrap sm:flex-nowrap">
       <div class="prop-thumb w-14 h-12 shrink-0 rounded-xl flex items-center justify-center text-2xl">${l.emoji}</div>
       <div class="flex-1 min-w-0">
         <div class="font-semibold text-sm">${l.title}</div>
         <div class="text-muted text-xs">📍 ${l.area}, ${l.state} State</div>
       </div>
       <div class="font-syne font-bold text-green text-sm shrink-0">${fmt(l.price)}</div>
-      <span class="${i===1?'bg-amber-100 text-amber-700':'bg-green-100 text-green-700'} text-[10px] font-bold px-2 py-0.5 rounded-full uppercase shrink-0">${i===1?'Pending Review':'Active'}</span>
+      <span class="${i===1 ? 'bg-amber-100 text-amber-700' : 'bg-green-100 text-green-700'} text-[10px] font-bold px-2 py-0.5 rounded-full uppercase shrink-0">${i===1?'Pending Review':'Active'}</span>
       <div class="flex gap-1.5 shrink-0">
         <button onclick="showToast('✏️ Edit listing: ${l.title}')" class="bg-soft text-muted px-3 py-1.5 rounded-lg text-xs font-medium hover:bg-green-light hover:text-green transition-all">Edit</button>
         <button onclick="showToast('🗑️ Removed: ${l.title}')" class="bg-soft text-muted px-3 py-1.5 rounded-lg text-xs font-medium hover:bg-red-100 hover:text-red-600 transition-all">Remove</button>
@@ -885,47 +921,54 @@ function renderMyListings(){
 }
 
 function renderDashboardListings(){
-  const el=document.getElementById('ll-dashboard-listings');
-  if(!el)return;
-  el.innerHTML=`<div class="bg-white rounded-2xl border border-border overflow-hidden">
+  const el = document.getElementById('ll-dashboard-listings');
+  if(!el) return;
+  el.innerHTML = `<div class="bg-white rounded-2xl border border-border overflow-hidden">
     <div class="flex justify-between items-center px-5 py-4 border-b border-border"><h3 class="font-syne font-bold text-base">🏠 Your Active Listings</h3></div>
-    ${listings.slice(0,4).map((l,i)=>`
-      <div class="listing-row flex items-center gap-3 px-5 py-4 border-b border-border last:border-b-0 flex-wrap sm:flex-nowrap">
+    ${listings.slice(0, 4).map((l, i) => `
+      <div class="listing-row flex items-center gap-3 px-4 sm:px-5 py-4 border-b border-border last:border-b-0 flex-wrap sm:flex-nowrap">
         <div class="prop-thumb w-14 h-12 shrink-0 rounded-xl flex items-center justify-center text-2xl">${l.emoji}</div>
         <div class="flex-1 min-w-0">
           <div class="font-semibold text-sm">${l.title}</div>
           <div class="text-muted text-xs">📍 ${l.area} · 👁 ${30+i*17} views this week</div>
         </div>
         <div class="font-syne font-bold text-green text-sm shrink-0">${fmt(l.price)}</div>
-        <span class="${i===1?'bg-amber-100 text-amber-700':'bg-green-100 text-green-700'} text-[10px] font-bold px-2 py-0.5 rounded-full uppercase shrink-0">${i===1?'Pending':'Active'}</span>
+        <span class="${i===1 ? 'bg-amber-100 text-amber-700' : 'bg-green-100 text-green-700'} text-[10px] font-bold px-2 py-0.5 rounded-full uppercase shrink-0">${i===1?'Pending':'Active'}</span>
       </div>
     `).join('')}
   </div>`;
 }
 
 function submitListing(){
-  const title=document.getElementById('newTitle').value;
-  const price=document.getElementById('newPrice').value;
-  const area=document.getElementById('newArea').value;
-  if(!title||!price||!area){showToast('⚠️ Please fill in Title, Price, and Area before publishing.');return;}
+  const title = document.getElementById('newTitle').value;
+  const price = document.getElementById('newPrice').value;
+  const area  = document.getElementById('newArea').value;
+  if(!title || !price || !area){ showToast('⚠️ Please fill in Title, Price, and Area before publishing.'); return; }
   showToast('🎉 Listing published! Tenants can now find your property directly.');
-  setTimeout(()=>llTab('mylistings',null),2000);
+  setTimeout(() => llTab('mylistings', null), 2000);
 }
 
 // ===== TOAST =====
 function showToast(msg){
-  const t=document.getElementById('toast');
-  document.getElementById('toastMsg').textContent=msg;
+  const t = document.getElementById('toast');
+  document.getElementById('toastMsg').textContent = msg;
   t.classList.add('show');
-  setTimeout(()=>t.classList.remove('show'),3500);
+  setTimeout(() => t.classList.remove('show'), 3500);
 }
 
 // ===== INIT =====
 renderListings(listings);
 renderDashboardListings();
-
-// Set first nav tab active
 document.querySelectorAll('.nav-tab')[0].classList.add('active-nav-tab');
+
+// Close menu on outside click
+document.addEventListener('click', function(e){
+  const menu = document.getElementById('mobile-menu');
+  const ham  = document.getElementById('hamburger');
+  if(menu.classList.contains('open') && !menu.contains(e.target) && !ham.contains(e.target)){
+    closeMenu();
+  }
+});
 </script>
 </body>
 </html>
